@@ -1,13 +1,11 @@
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
-const mongoose = require('mongodb');
+const mongoose = require('mongoose');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-
-const { MongoClient } = mongoose;
 
 const MONGODB_URI = 'mongodb://localhost:27017/chatapp';
 
@@ -57,7 +55,7 @@ const saveRoom = async (roomData) => {
   try {
     const Rooms = db.collection('rooms');
     const result = await Rooms.updateOne(
-      { _id: new mongoose.Types.ObjectId(roomData.id) },
+      { _id: mongoose.Types.ObjectId(roomData.id) },
       { 
         $set: { 
           name: roomData.name, 
@@ -164,7 +162,7 @@ io.on('connection', (socket) => {
         io.to(roomId).emit('roomDeleted');
         io.emit('roomRemoved', roomId);
         
-        db.collection('rooms').deleteOne({ _id: new mongoose.Types.ObjectId(roomId) }).catch(err => {
+        db.collection('rooms').deleteOne({ _id: mongoose.Types.ObjectId(roomId) }).catch(err => {
           console.error('Error deleting room from database:', err);
         });
       } else {
