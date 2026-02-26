@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="create-room-section">
+      <h1>Chat App</h1>
+      <div id="userMessage"></div>
+      <div id="roomIdDisplay" class="hidden"></div>
+    </div>
+
+    <div id="chatSection" class="chat-section hidden">
+      <div class="chat-header">
+        <h2 id="roomName">Room</h2>
+        <div class="room-info">
+          <span id="creatorName"></span>
+          <button id="deleteRoomBtn" class="delete-btn hidden">Delete Chat</button>
+        </div>
+      </div>
+      
+      <div id="usersDisplay" class="users-display"></div>
+      
+      <div class="messages-container">
+        <div id="messagesList"></div>
+        <div id="typingIndicator" class="typing-indicator hidden"></div>
+      </div>
+      
+      <div class="input-container">
+        <div class="message-input">
+          <input id="messageInput" type="text" placeholder="Type a message..." autocomplete="off">
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorModal" class="modal hidden">
+      <div class="modal-content">
+        <p id="errorMessage"></p>
+        <button id="closeModal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

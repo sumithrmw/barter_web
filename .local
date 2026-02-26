@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+package-lock.json
+README.md
+CLOUD_DEPLOYMENT_GUIDE.md
+DOCKER_DEPLOYMENT_GUIDE.md
+AGENTS.md

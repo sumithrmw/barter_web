@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  chatapp:
+    build: .
+    container_name: chatapp-container
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/usr/src/app/data
+      - ./logs:/usr/src/app/logs
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/chatapp
+      - NODE_ENV=production
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    networks:
+      - chat-network
+
+  mongo:
+    image: mongo:latest
+    container_name: chatapp-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-backup:/backup
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=chatapp123
+    networks:
+      - chat-network
+    command: mongod --auth
+
+networks:
+  chat-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
